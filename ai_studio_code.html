@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndoVibe 2026 | Discover Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #f0fdf4; overflow-x: hidden; }
+        .batik-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/batik-fleur.png');
+            opacity: 0.05;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+        }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); }
+        .hero-gradient { background: linear-gradient(135deg, #0d9488 0%, #4ade80 100%); }
+        .card-hover:hover { transform: translateY(-10px) rotate(2deg); transition: all 0.3s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="batik-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center">
+        <div class="text-2xl font-800 text-teal-900 tracking-tighter">INDO<span class="text-rose-500">VIBE</span></div>
+        <div class="space-x-8 hidden md:flex font-semibold text-teal-900">
+            <a href="#plans" class="hover:text-rose-500 transition">Travel Plans</a>
+            <a href="#how" class="hover:text-rose-500 transition">How to Join</a>
+            <button class="bg-teal-900 text-white px-6 py-2 rounded-full hover:bg-rose-500 transition shadow-lg">Login</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center px-4 overflow-hidden">
+        <div class="z-10">
+            <h1 id="hero-title" class="text-6xl md:text-8xl font-800 text-teal-900 mb-6 leading-none">
+                INDONESIA <br> <span class="text-rose-500">AWAITS YOU.</span>
+            </h1>
+            <p id="hero-subtitle" class="text-xl text-teal-700 max-w-2xl mx-auto mb-8">
+                The world's #1 destination for 2026. Join our curated "Open Trips" and experience the archipelago like a local.
+            </p>
+            <div id="hero-ctas" class="space-x-4">
+                <a href="#plans" class="bg-teal-600 text-white px-8 py-4 rounded-2xl font-bold shadow-xl hover:bg-teal-700 transition inline-block">Explore Plans</a>
+                <button onclick="toggleModal()" class="bg-white text-teal-900 px-8 py-4 rounded-2xl font-bold shadow-xl hover:shadow-2xl transition inline-block">Join Community</button>
+            </div>
+        </div>
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 bg-rose-200 rounded-full blur-3xl opacity-50 animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 bg-teal-200 rounded-full blur-3xl opacity-50"></div>
+    </section>
+
+    <!-- Travel Plans Section -->
+    <section id="plans" class="py-20 px-6 max-w-7xl mx-auto">
+        <h2 class="text-4xl font-800 text-teal-900 mb-12 text-center">Trending Travel Plans</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="plan-card glass p-4 rounded-3xl card-hover">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=500&q=80" alt="Bali" class="w-full h-64 object-cover rounded-2xl mb-4">
+                <h3 class="text-2xl font-bold text-teal-900">Bali Spiritual Escape</h3>
+                <p class="text-teal-700 mt-2">7 Days • Ubud, Uluwatu, Nusa Penida</p>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="text-rose-500 font-bold text-xl">$599</span>
+                    <button onclick="openJoin('Bali Spiritual Escape')" class="bg-teal-900 text-white px-4 py-2 rounded-xl text-sm font-bold">Join Trip</button>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="plan-card glass p-4 rounded-3xl card-hover">
+                <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=500&q=80" alt="Raja Ampat" class="w-full h-64 object-cover rounded-2xl mb-4">
+                <h3 class="text-2xl font-bold text-teal-900">Raja Ampat Blue</h3>
+                <p class="text-teal-700 mt-2">5 Days • Wayag, Piaynemo, Diving</p>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="text-rose-500 font-bold text-xl">$1,200</span>
+                    <button onclick="openJoin('Raja Ampat Blue')" class="bg-teal-900 text-white px-4 py-2 rounded-xl text-sm font-bold">Join Trip</button>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="plan-card glass p-4 rounded-3xl card-hover">
+                <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=500&q=80" alt="Bromo" class="w-full h-64 object-cover rounded-2xl mb-4">
+                <h3 class="text-2xl font-bold text-teal-900">Java Volcano Trek</h3>
+                <p class="text-teal-700 mt-2">4 Days • Bromo, Ijen Blue Flame</p>
+                <div class="mt-4 flex justify-between items-center">
+                    <span class="text-rose-500 font-bold text-xl">$350</span>
+                    <button onclick="openJoin('Java Volcano Trek')" class="bg-teal-900 text-white px-4 py-2 rounded-xl text-sm font-bold">Join Trip</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Join Section -->
+    <section id="how" class="py-20 bg-teal-900 text-white rounded-[3rem] mx-4 my-20 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-4xl font-800 mb-16">How to Join a Travel Plan</h2>
+            <div class="grid md:grid-cols-3 gap-12 relative">
+                <div class="step-item">
+                    <div class="text-6xl mb-4">🏝️</div>
+                    <h4 class="text-xl font-bold mb-2">1. Pick Your Vibe</h4>
+                    <p class="text-teal-200">Browse curated itineraries ranging from chill beaches to epic mountain treks.</p>
+                </div>
+                <div class="step-item">
+                    <div class="text-6xl mb-4">📱</div>
+                    <h4 class="text-xl font-bold mb-2">2. Reserve via WhatsApp</h4>
+                    <p class="text-teal-200">Click "Join" to connect directly with our local trip leaders and confirm your spot.</p>
+                </div>
+                <div class="step-item">
+                    <div class="text-6xl mb-4">🎒</div>
+                    <h4 class="text-xl font-bold mb-2">3. Meet & Explore</h4>
+                    <p class="text-teal-200">Meet your new travel buddies at the airport and start your Indonesian adventure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Modal (The Unique Experience) -->
+    <div id="join-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black bg-opacity-50 backdrop-blur-sm">
+        <div class="bg-white rounded-[2.5rem] p-8 max-w-md w-full relative overflow-hidden shadow-2xl">
+            <div class="absolute top-0 right-0 p-4">
+                <button onclick="toggleModal()" class="text-teal-900 text-2xl font-bold">×</button>
+            </div>
+            <div class="text-center">
+                <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-4xl">✈️</span>
+                </div>
+                <h3 class="text-2xl font-800 text-teal-900 mb-2" id="modal-trip-name">Joining Travel Plan</h3>
+                <p class="text-teal-600 mb-8">You're one step away from paradise! We'll redirect you to our Trip Leader community on WhatsApp.</p>
+                
+                <input type="text" placeholder="Your Name" class="w-full p-4 bg-gray-100 rounded-2xl mb-4 border-none focus:ring-2 focus:ring-teal-500 outline-none">
+                
+                <button class="w-full bg-rose-500 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-rose-600 transition">
+                    Confirm & Chat Now
+                </button>
+                <p class="mt-4 text-xs text-teal-400">Available slots: 4 left for March 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Initial Hero Animation
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.from("#hero-title", { y: 100, opacity: 0, duration: 1.2, ease: "power4.out" })
+              .from("#hero-subtitle", { y: 50, opacity: 0, duration: 0.8 }, "-=0.8")
+              .from("#hero-ctas", { scale: 0.8, opacity: 0, duration: 0.5 }, "-=0.4");
+        });
+
+        // Scroll Animations for Plans
+        gsap.from(".plan-card", {
+            scrollTrigger: {
+                trigger: "#plans",
+                start: "top 80%",
+            },
+            y: 100,
+            opacity: 0,
+            stagger: 0.2,
+            duration: 1,
+            ease: "back.out(1.7)"
+        });
+
+        // Scroll Animations for Steps
+        gsap.from(".step-item", {
+            scrollTrigger: {
+                trigger: "#how",
+                start: "top 70%",
+            },
+            x: -50,
+            opacity: 0,
+            stagger: 0.3,
+            duration: 0.8
+        });
+
+        // Parallax Effect for Batik
+        gsap.to(".batik-bg", {
+            yPercent: 20,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true
+            }
+        });
+
+        function toggleModal() {
+            const modal = document.getElementById('join-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function openJoin(tripName) {
+            document.getElementById('modal-trip-name').innerText = tripName;
+            toggleModal();
+        }
+    </script>
+</body>
+</html>
